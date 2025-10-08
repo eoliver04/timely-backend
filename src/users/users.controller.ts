@@ -1,4 +1,4 @@
-import { Controller, Get, Patch, Req, UseGuards, Body } from '@nestjs/common';
+import { Controller, Get, Patch, Req, UseGuards, Body, Param } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { UsersGuard } from './user.guard';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -21,4 +21,12 @@ export class UsersController {
   async updateMe(@Req() req, @Body() updateUserDto: UpdateUserDto) {
     return this.usersService.updatePorfile(req.user.id, updateUserDto);
   }
+
+  //obtener cliente para ver perfil
+  @UseGuards(UsersGuard)
+  @Get(':id')
+  async getUserById(@Param('id') id: string) {
+    return this.usersService.getUserById(id);
+  }
+ 
 }

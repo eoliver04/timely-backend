@@ -23,6 +23,7 @@ export class UsersService {
       .from('user_status')
       .update(updateUser)
       .eq('id', userId);
+      
     if (error) {
       throw new NotFoundException(error.message);
     }
@@ -31,5 +32,16 @@ export class UsersService {
   
 
   //para obtenr info de un usuario
-  
+  async getUserById(userId:string){
+    const {data,error}=await supabase
+      .from('user_status')
+      .select('*')
+      .eq('id', userId)
+      .single();
+
+      if(error){
+        throw new NotFoundException(error.message);
+      }
+      return data;
+  }
 }

@@ -10,7 +10,7 @@ async function getJwt() {
   try {
     // Inicia sesión con las credenciales del usuario
     const { data, error } = await supabase.auth.signInWithPassword({
-      email: 'ernestoliver2004@gmail.com', // Reemplaza con el correo del usuario
+      email: 'fzwoiwhfgapu@mongrec.top', // Reemplaza con el correo del usuario
       password: 'mypassword', // Reemplaza con la contraseña del usuario
     });
 
