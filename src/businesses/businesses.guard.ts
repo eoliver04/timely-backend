@@ -23,8 +23,11 @@ export class BusinessesGuard implements CanActivate{
         if(error || !data.user){
             throw new UnauthorizedException('Invalid or expired token');
         }
-        //asignamos al reques el user
-        request.user = data.user;
+        //asignamos al request el user con el rol desde user_metadata
+        request.user = {
+            ...data.user,
+            role: data.user.user_metadata?.role || 'authenticated'
+        };
         return true;
     } 
 }

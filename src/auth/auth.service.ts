@@ -5,7 +5,17 @@ import { AuthDto } from './dto/auth.dto';
 @Injectable()
 export class AuthService {
     async register(userDto:AuthDto){
-        const {data,error}=await supabase.auth.signUp({email:userDto.email,password:userDto.password})
+        const {data,error}=await supabase.auth.signUp({
+            email:userDto.email,
+            password:userDto.password,
+            options: {
+                data: {
+                    role: userDto.role || 'cliente', // Esto va a user_metadata y aparece en el JWT
+                    name: userDto.name,
+                    phone: userDto.phone
+                }
+            }
+        })
         if(error){
             throw new UnauthorizedException(error.message);
         }

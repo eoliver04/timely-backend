@@ -15,8 +15,8 @@ export class AuthDto{
     @MinLength(6,{message:'Password is too short'})
     password: string;
 
-    @IsOptional()
-    @IsIn(['adim','cliente'])
+    
+    @IsIn(['admin','cliente'])
     role?:'admin'|'cliente';
 
     

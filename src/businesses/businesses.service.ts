@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { supabase } from 'src/config/supabase.cliente';
-import { CreateBusinessDTO } from './dto/businesses.dto';
+import { CreateBusinessDTO, UpdateBusinessDTO } from './dto/businesses.dto';
 
 @Injectable()
 export class BusinessesService {
@@ -46,4 +46,49 @@ export class BusinessesService {
     }
     return data;
   }
+
+  //update business 
+  
+  async updateBusiness(id:string, updateData: UpdateBusinessDTO){
+    const {data,error}=await supabase 
+      .from('Businesses')
+      .update(updateData)
+      .eq('id', id)
+      .select('*')
+      .single();
+
+    if(error){
+      throw new Error(error.message);
+    }
+    return data;
+  }
+  //retona los negocios de un admin
+  async getBusinessesByAdmin(adminId:string){
+    const{data,error}=await supabase
+      .from('Businesses')
+      .select('*')
+      .eq('owner_id',adminId)
+
+    if(error){
+      throw new Error(error.message);
+    }  
+    return data;
+  }
+
+  //eliminar negocio
+  async deleteBusiness(id:string){
+    const {data,error}=await supabase
+      .from('Businesses')
+      .delete()
+      .eq('id',id)
+
+      if(error){
+        throw new Error(error.message);
+      }
+
+      return data;
+
+  }
+
+
 }

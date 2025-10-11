@@ -17,3 +17,24 @@ export class CreateBusinessDTO {
     phone?:string;
 
 }
+
+export class UpdateBusinessDTO{
+    @IsOptional()
+    @IsString()
+    name?:string;
+
+    @IsOptional()
+    @IsString()
+    phone?:string;
+
+    @IsOptional()
+    @IsString()
+    address?:string;
+
+    @IsOptional()
+    @IsString()
+    info?:string;
+
+   
+
+}
