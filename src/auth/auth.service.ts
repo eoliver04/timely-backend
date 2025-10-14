@@ -1,10 +1,11 @@
 import { Injectable,UnauthorizedException } from '@nestjs/common';
-import { supabase } from 'src/config/supabase.cliente';
+import { clearSupabaseSession, supabase } from 'src/config/supabase.cliente';
 import { AuthDto } from './dto/auth.dto';
 
 @Injectable()
 export class AuthService {
     async register(userDto:AuthDto){
+        await clearSupabaseSession();
         const {data,error}=await supabase.auth.signUp({
             email:userDto.email,
             password:userDto.password,
@@ -20,7 +21,7 @@ export class AuthService {
             throw new UnauthorizedException(error.message);
         }
         
-        //gaurdar el nombre de usuario y telefono y estatus en la tabla users
+        //gaurdar el nombre de usuario y telefono y estatus en la tabla x
         const userId=data.user?.id;
         if(userId){
             const {error:insertError}=await supabase
@@ -41,6 +42,7 @@ export class AuthService {
     }
 
     async login(email:string,password:string){
+        await clearSupabaseSession();
         const{data,error}=await supabase.auth.signInWithPassword({email,password});
         if(error){
             throw new UnauthorizedException(error.message);

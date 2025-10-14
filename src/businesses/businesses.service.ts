@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { supabase } from 'src/config/supabase.cliente';
+import { clearSupabaseSession, supabase } from 'src/config/supabase.cliente';
 import { CreateBusinessDTO, UpdateBusinessDTO } from './dto/businesses.dto';
 
 @Injectable()
@@ -7,6 +7,7 @@ export class BusinessesService {
   //crear un negocio
 
   async createBusiness(businessesData: CreateBusinessDTO, ownerId: string) {
+    
     const { data, error } = await supabase
       .from('Businesses')
       .insert({
@@ -24,6 +25,7 @@ export class BusinessesService {
   }
   //retirnar la lista de nogocios
   async getAllBusinesses(){
+    await clearSupabaseSession();
     const {data,error}=await supabase 
       .from('Businesses')
       .select('*')
@@ -35,6 +37,7 @@ export class BusinessesService {
   }
   //retorna un nnegocio por un id 
   async getBussinesById(id:string){
+     
     const{data,error}=await supabase
       .from('Businesses')
       .select('*')
@@ -50,6 +53,7 @@ export class BusinessesService {
   //update business 
   
   async updateBusiness(id:string, updateData: UpdateBusinessDTO){
+    
     const {data,error}=await supabase 
       .from('Businesses')
       .update(updateData)
@@ -64,6 +68,7 @@ export class BusinessesService {
   }
   //retona los negocios de un admin
   async getBusinessesByAdmin(adminId:string){
+    
     const{data,error}=await supabase
       .from('Businesses')
       .select('*')
@@ -77,6 +82,7 @@ export class BusinessesService {
 
   //eliminar negocio
   async deleteBusiness(id:string){
+    
     const {data,error}=await supabase
       .from('Businesses')
       .delete()
